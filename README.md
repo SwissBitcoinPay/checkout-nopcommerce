@@ -472,7 +472,7 @@ too, without the key.
 
 ## Development
 
-The checks need the .NET SDK of `global.json` (10.0.404) and git; the end-to-end test, Docker and
+The checks need the .NET SDK of `global.json` (10.0.405) and git; the end-to-end test, Docker and
 Python 3, and Google Chrome for its screenshots.
 
 ```shell
