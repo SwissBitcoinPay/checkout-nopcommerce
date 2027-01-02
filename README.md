@@ -3,7 +3,7 @@
 A payment plugin for [nopCommerce](https://www.nopcommerce.com): customers pay their orders in
 bitcoin, in Lightning or on-chain, and the bitcoin goes straight to the merchant's
 [sattle.me](https://sattle.me) wallet. It is built on the sattle.me checkout SDK for .NET,
-`Sattleme.Checkout` ([source](https://github.com/sattleme/checkout-dotnet)), which makes and checks
+`Sattleme.Checkout` ([source](https://github.com/SwissBitcoinPay/checkout-dotnet)), which makes and checks
 the invoices: no sattle.me server, no API key of a third party, and the integration key can make
 invoices that pay the merchant, never spend the funds.
 
@@ -27,7 +27,7 @@ invoices that pay the merchant, never spend the funds.
    they confirm the order, the plugin asks the SDK for its invoice (nopCommerce's
    `ProcessPaymentAsync`, before nopCommerce stores the order): a Lightning invoice, a deposit
    address of the merchant's wallet, or both, depending on the amount (see
-   [the SDK](https://github.com/sattleme/checkout-dotnet#on-chain-payments)). When none can be made,
+   [the SDK](https://github.com/SwissBitcoinPay/checkout-dotnet#on-chain-payments)). When none can be made,
    the order is not placed: the customer is told why, and may choose another payment method.
 2. nopCommerce then sends the customer to the plugin's payment page, in the shop's design and
    language (a redirection payment method: `PostProcessPaymentAsync` redirects, as nopCommerce's
@@ -78,14 +78,14 @@ the order's page has a block with its invoices.
 
   Every request, and the handshake of each WebSocket, says `User-Agent: sattleme-Checkout/1`, and
   goes through the server's system proxy when it has one (.NET's default). See the SDK's
-  [Outbound requests](https://github.com/sattleme/checkout-dotnet#outbound-requests).
+  [Outbound requests](https://github.com/SwissBitcoinPay/checkout-dotnet#outbound-requests).
 
 ## Installation
 
 The plugin's archive (`Payments.Sattleme-<version>.zip`: one folder `Payments.Sattleme` with its
 `plugin.json`, and beside it `uploadedItems.json`, nopCommerce's list of what an archive holds,
 which its marketplace asks of every package) is in each of this repository's
-[Releases](https://github.com/sattleme/checkout-nopcommerce/releases), with its `SHA256SUMS`, and
+[Releases](https://github.com/SwissBitcoinPay/checkout-nopcommerce/releases), with its `SHA256SUMS`, and
 on nopCommerce's marketplace. Keep it as it is, without unzipping it:
 
 1. **Admin → Configuration → Local plugins → Upload plugin or theme**, and choose the archive.
@@ -302,7 +302,7 @@ reacting to the payment), the invoice stays unsettled and a later check marks th
   checks TLS, but a name may still lead to an address of your own network: if your nopCommerce
   server sits in a network with services of its own, restrict what it can reach to public
   addresses (see the SDK's
-  [Outbound requests](https://github.com/sattleme/checkout-dotnet#outbound-requests)). The
+  [Outbound requests](https://github.com/SwissBitcoinPay/checkout-dotnet#outbound-requests)). The
   merchant's Bitcoin node has a rule of its own: plain HTTP and an IPv4 address are allowed for a
   host of a local network (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, or a name
   under `.local`), never `localhost`; the server sends it GET requests at mempool.space's paths,
@@ -351,7 +351,7 @@ reacting to the payment), the invoice stays unsettled and a later check marks th
   confirmations, the transactions, the proof of payment). No name, no email, no IP address: the
   customer's are nopCommerce's own.
 - **What the nopCommerce server sends**, and to whom (the SDK's
-  [What `CreateInvoiceAsync` does](https://github.com/sattleme/checkout-dotnet#what-createinvoiceasync-does)):
+  [What `CreateInvoiceAsync` does](https://github.com/SwissBitcoinPay/checkout-dotnet#what-createinvoiceasync-does)):
   - the merchant's **Nostr relays**, encrypted for the merchant (NIP-44): each invoice, with its
     price and its note (the store's name and the first 8 characters of the order's GUID), which
     the merchant's app shows;
@@ -406,7 +406,7 @@ reacting to the payment), the invoice stays unsettled and a later check marks th
   node answers again (90 days at most, as for any invoice).
 - **An underpayment accepted, read late.** `expired` is final for the plugin as soon as the SDK
   reports it. In one rare case the specification names
-  ([SPEC.md §3](https://github.com/sattleme/checkout-spec/blob/1bd7966d0cff77c2538c00e8929b65f0796d9220/SPEC.md#3-data-model)),
+  ([SPEC.md §3](https://github.com/SwissBitcoinPay/checkout-spec/blob/1bd7966d0cff77c2538c00e8929b65f0796d9220/SPEC.md#3-data-model)),
   the merchant accepted an underpaid order in the sattle.me app, but a relay holding that
   acceptance failed at the check after the invoice's end: the SDK then reports `expired`, and the
   shop shows the order as ended underpaid, its payment pending (or the order cancelled), although
@@ -529,7 +529,7 @@ e2e/run.sh         # the end-to-end test, with Docker
   test, on GitHub-hosted runners, and keeps the archive (`Payments.Sattleme`) and the end-to-end
   test's screenshots (`screenshots`, taken with the runner's Google Chrome) as its artifacts.
 - **The pinned copies.** `sdk/` holds the SDK's own files at a commit of
-  [checkout-dotnet](https://github.com/sattleme/checkout-dotnet) (the project, its sources, and the
+  [checkout-dotnet](https://github.com/SwissBitcoinPay/checkout-dotnet) (the project, its sources, and the
   vectors the tests run), unchanged, with `sdk/PIN.json` (the repository, the commit, the version,
   each file's SHA-256); `vendor/` holds NBitcoin.Secp256k1's and the QR code generator's the same
   way. To take a new version of the SDK, from a clone of checkout-dotnet:
